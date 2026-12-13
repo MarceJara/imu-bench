@@ -1,0 +1,9 @@
+# Copyright (c) 2026 The imu-bench authors. SPDX-License-Identifier: MIT
+
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "imu_analyze",
+    srcs = ["main.cc"],
+    deps = ["//imu_core"],
+)

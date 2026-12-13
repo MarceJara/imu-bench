@@ -1,0 +1,6 @@
+# Google style, with a 100-column limit.
+BasedOnStyle: Google
+ColumnLimit: 100
+DerivePointerAlignment: false
+PointerAlignment: Left
+IncludeBlocks: Regroup

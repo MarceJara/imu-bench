@@ -1,0 +1,14 @@
+# Copyright (c) 2026 The imu-bench authors. SPDX-License-Identifier: MIT
+#
+# Bazel builds imu_core, the portable part of capture, the CLI, the tests
+# and the protobuf interop test. Gradle builds the Android app.
+
+module(
+    name = "imu_bench",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "platforms", version = "0.0.11")
+bazel_dep(name = "rules_cc", version = "0.1.1")
+bazel_dep(name = "protobuf", version = "29.3")
+bazel_dep(name = "googletest", version = "1.15.2", dev_dependency = True)

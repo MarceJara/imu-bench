@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">IMU Bench</string>
+
+  <string name="sensors_title">Sensors</string>
+  <string name="capture_title">Capture</string>
+  <string name="status_title">Status</string>
+  <string name="report_title">Report</string>
+
+  <string name="rate_label">Requested rate</string>
+  <string-array name="rate_labels">
+    <item>100 Hz</item>
+    <item>200 Hz</item>
+    <item>400 Hz</item>
+    <item>Fastest</item>
+  </string-array>
+  <string name="duration_hint">Duration in seconds (empty or 0: stop by hand)</string>
+  <string name="duration_default">60</string>
+  <string name="notes_hint">Notes (for example: flat on desk, screen up)</string>
+  <string name="rest_instructions">Put the device on a stable surface. Do not touch it during the capture. For the Allan curve, record 30 to 60 minutes.</string>
+
+  <string name="start">Start</string>
+  <string name="stop">Stop</string>
+  <string name="idle">Idle.</string>
+  <string name="analyzing">Analyzing…</string>
+
+  <string name="error_duration">The duration must be a whole number of seconds.</string>
+  <string name="error_storage">The app cannot create its sessions folder.</string>
+  <string name="error_start">The capture did not start: %1$s</string>
+</resources>

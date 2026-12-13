@@ -1,0 +1,21 @@
+# Copyright (c) 2026 The imu-bench authors. SPDX-License-Identifier: MIT
+
+common --enable_platform_specific_config
+
+build:linux --cxxopt=-std=c++17 --host_cxxopt=-std=c++17
+build:macos --cxxopt=-std=c++17 --host_cxxopt=-std=c++17
+build:windows --cxxopt=/std:c++17 --host_cxxopt=/std:c++17
+build:windows --cxxopt=/utf-8 --host_cxxopt=/utf-8
+
+test --test_output=errors
+
+# Sanitizer configs (Linux/macOS with Clang or GCC):
+#   bazel test --config=asan //...
+#   bazel test --config=tsan //capture/...
+build:asan --copt=-fsanitize=address,undefined --copt=-fno-omit-frame-pointer
+build:asan --linkopt=-fsanitize=address,undefined
+build:tsan --copt=-fsanitize=thread --copt=-fno-omit-frame-pointer
+build:tsan --linkopt=-fsanitize=thread
+
+# Local settings that must not be in version control.
+try-import %workspace%/user.bazelrc

@@ -1,0 +1,43 @@
+# Copyright (c) 2026 The imu-bench authors. SPDX-License-Identifier: MIT
+
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "imu_core",
+    srcs = glob(["src/*.cc"]),
+    hdrs = glob(["include/imu_core/*.h"]),
+    strip_include_prefix = "include",
+)
+
+[
+    cc_test(
+        name = name + "_test",
+        size = "small",
+        srcs = ["test/" + name + "_test.cc"],
+        deps = [
+            ":imu_core",
+            "@googletest//:gtest_main",
+        ],
+    )
+    for name in [
+        "allan",
+        "analyzer",
+        "jitter",
+        "outliers",
+        "running_stats",
+        "session_codec",
+    ]
+]
+
+cc_test(
+    name = "protobuf_interop_test",
+    size = "small",
+    srcs = ["test/protobuf_interop_test.cc"],
+    deps = [
+        ":imu_core",
+        "//proto:imu_session_cc_proto",
+        "@googletest//:gtest_main",
+    ],
+)

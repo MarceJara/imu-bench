@@ -1,0 +1,20 @@
+# Copyright (c) 2026 The imu-bench authors. SPDX-License-Identifier: MIT
+
+load("@protobuf//bazel:cc_proto_library.bzl", "cc_proto_library")
+load("@protobuf//bazel:proto_library.bzl", "proto_library")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["imu_session.proto"])
+
+proto_library(
+    name = "imu_session_proto",
+    srcs = ["imu_session.proto"],
+)
+
+# Used by the interop test only. The app and the CLI use the small codec
+# in imu_core (see docs/adr/0002-own-protobuf-wire-codec.md).
+cc_proto_library(
+    name = "imu_session_cc_proto",
+    deps = [":imu_session_proto"],
+)

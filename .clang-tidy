@@ -1,0 +1,21 @@
+# Checks for bugs, performance and modern C++. Style is the job of
+# clang-format. Run: clang-tidy -p build <file.cc>
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  concurrency-*,
+  performance-*,
+  modernize-use-nullptr,
+  modernize-use-override,
+  modernize-use-emplace,
+  modernize-loop-convert,
+  readability-container-size-empty,
+  readability-redundant-string-cstr,
+  misc-unused-using-decls,
+  google-explicit-constructor,
+  google-readability-casting
+WarningsAsErrors: ''
+HeaderFilterRegex: '(imu_core|capture|tools)/.*'
+FormatStyle: file

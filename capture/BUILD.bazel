@@ -1,0 +1,50 @@
+# Copyright (c) 2026 The imu-bench authors. SPDX-License-Identifier: MIT
+#
+# Bazel builds the portable part of capture. android_imu_source.cc needs
+# the NDK and builds with Gradle + CMake (docs/adr/0001-build-systems.md).
+
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "spsc_ring_buffer",
+    hdrs = ["include/capture/spsc_ring_buffer.h"],
+    strip_include_prefix = "include",
+)
+
+cc_library(
+    name = "session_recorder",
+    srcs = ["src/session_recorder.cc"],
+    hdrs = ["include/capture/session_recorder.h"],
+    linkopts = select({
+        "@platforms//os:linux": ["-pthread"],
+        "//conditions:default": [],
+    }),
+    strip_include_prefix = "include",
+    deps = [
+        ":spsc_ring_buffer",
+        "//imu_core",
+    ],
+)
+
+cc_test(
+    name = "spsc_ring_buffer_test",
+    size = "small",
+    srcs = ["test/spsc_ring_buffer_test.cc"],
+    deps = [
+        ":spsc_ring_buffer",
+        "@googletest//:gtest_main",
+    ],
+)
+
+cc_test(
+    name = "session_recorder_test",
+    size = "small",
+    srcs = ["test/session_recorder_test.cc"],
+    deps = [
+        ":session_recorder",
+        "//imu_core",
+        "@googletest//:gtest_main",
+    ],
+)

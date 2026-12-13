@@ -1,0 +1,26 @@
+# Build output
+/build/
+/out/
+/bazel-*
+/user.bazelrc
+.gradle/
+/app/build/
+/app/.cxx/
+/local.properties
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Python / notebooks
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# Session data: keep captures out of git, except the small samples in data/.
+*.imupb
+!data/*.imupb
+*.report.txt
+*.report.json

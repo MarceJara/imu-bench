@@ -1,0 +1,73 @@
+// Copyright (c) 2026 The imu-bench authors. SPDX-License-Identifier: MIT
+//
+// Session file format of imu-bench (.imupb). One file holds one Session
+// message, with no extra header.
+//
+// The C++ codec in imu_core/session_codec.cc writes and reads this format
+// without libprotobuf. If you change this file, change the codec and the
+// field numbers in imu_core/include/imu_core/session_codec.h too, and run
+// //imu_core:protobuf_interop_test.
+//
+// Compatibility rules:
+//  - Do not change or reuse a field number.
+//  - A new optional field does not need a new schema_version. Old readers
+//    skip unknown fields.
+//  - A change that old readers cannot ignore (new meaning of a field, new
+//    units) needs schema_version + 1.
+
+syntax = "proto3";
+
+package imu_bench.v1;
+
+option java_package = "io.github.marcejara.imubench.proto";
+option java_multiple_files = true;
+
+enum SensorType {
+  SENSOR_TYPE_UNSPECIFIED = 0;
+  SENSOR_TYPE_ACCELEROMETER = 1;  // m/s^2, includes gravity.
+  SENSOR_TYPE_GYROSCOPE = 2;      // rad/s, not bias-corrected by the app.
+}
+
+// One sensor event, in Android sensor axes.
+message ImuSample {
+  SensorType sensor = 1;
+  // Sensor HAL timestamp in nanoseconds (Android: CLOCK_BOOTTIME base).
+  int64 timestamp_ns = 2;
+  float x = 3;
+  float y = 4;
+  float z = 5;
+}
+
+// Static properties of a sensor, as the platform reports them.
+message SensorInfo {
+  SensorType type = 1;
+  string name = 2;
+  string vendor = 3;
+  float resolution = 4;
+  float max_range = 5;
+  int32 min_delay_us = 6;
+  int32 fifo_max_event_count = 7;
+}
+
+message DeviceInfo {
+  string manufacturer = 1;
+  string model = 2;
+  string os_version = 3;
+  int32 sdk_int = 4;
+  repeated SensorInfo sensors = 5;
+}
+
+message Session {
+  // Version of this schema. The current version is 1.
+  uint32 schema_version = 1;
+  string session_id = 2;
+  // Wall clock time at the start of the capture, in ms since 1970-01-01 UTC.
+  int64 start_unix_ms = 3;
+  DeviceInfo device = 4;
+  // Rate that the app requested, in Hz. 0 means "fastest".
+  int32 requested_rate_hz = 5;
+  // All events of all sensors, in arrival order. A recorder appends one
+  // field per event while it records.
+  repeated ImuSample samples = 6;
+  string notes = 7;
+}

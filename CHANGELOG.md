@@ -8,7 +8,9 @@ All notable changes are in this file. The format follows
 
 ### Added
 
-- Device results in `docs/results.md` (pending captures).
+- Device results for Huawei Y9 2019 (60 min) and Redmi Note 10S (60 s)
+  in `docs/results.md`, with the Allan plot `docs/img/allan_devices.png`
+  and an analysis. README has a summary.
 
 ## [0.1.0] - 2026-12-13
 

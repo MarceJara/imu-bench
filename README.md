@@ -69,9 +69,24 @@ The analyzer error is less than 1 %.
 
 ## Results
 
-Device results are in [docs/results.md](docs/results.md). Status: the
-pipeline check with synthetic data is done. Captures on 2 or 3 phones and
-on a Meta Quest 3S are pending.
+Two phones at rest, 2026-12-13. Full analysis: [docs/results.md](docs/results.md).
+Interactive report: https://claude.ai/artifact/4pQ3BHdYqcodfWFX4nnod5
+
+| Device | IMU | Rate | Capture | Lost | Gyro ARW (deg/√h) | Gyro bias instability (deg/h) | Gravity error |
+|---|---|---|---|---|---|---|---|
+| Huawei Y9 2019 | ST LSM6DS3 | 251.86 Hz | 60 min | 0 | 0.17–0.24 | 8.8–27.4 | −0.41 % |
+| Redmi Note 10S | TDK ICM-40607 | 201.09 Hz | 60 s | 0 | 0.13–0.21 | Not valid (60 s) | +1.97 % |
+
+![Allan deviation of the two phones](docs/img/allan_devices.png)
+
+Findings:
+
+- The capture has no lost samples, and the timestamp jitter is less than 6 µs.
+- The white noise of the two gyroscopes is typical for consumer MEMS.
+- The Huawei gives the gyroscope without bias correction (−1072 deg/h on y),
+  and its bias drifts after τ ≈ 5 s, likely because of temperature.
+- The Redmi accelerometer has a gravity error of +1.97 % (calibration).
+- The Meta Quest 3S gives its IMU only as a vendor sensor. Support is on the roadmap.
 
 ## Architecture
 
@@ -118,8 +133,9 @@ clang-format, clang-tidy, Python (pandas, matplotlib).
 | Version | Content |
 |---|---|
 | 0.1 | Capture, metrics, CLI, CI (this version) |
-| 0.2 | Camera–IMU time offset with Camera2 |
-| Later | Optional sensor fusion; temperature |
+| 0.2 | Meta Quest IMU (vendor sensor 65537); temperature log |
+| 0.3 | Camera–IMU time offset with Camera2 |
+| Later | Optional sensor fusion |
 
 ## License
 
